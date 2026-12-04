@@ -94,4 +94,4 @@ The automation is separate from the ESPHome firmware. Verify the entity IDs and 
 
 ## License
 
-No license has been specified for this repository yet.
+This project is released under the [MIT License](LICENSE).
