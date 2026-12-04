@@ -1,6 +1,6 @@
 - id: alarmo_sirene_60_sekunden
-  alias: "Alarmo - Sirene maximal 60 Sekunden"
-  description: "Schaltet die ESP32-Sirene bei Alarmo-Alarm ein und nach spätestens 60 Sekunden oder beim Unscharfschalten wieder aus."
+  alias: "Alarmo - Siren maximum 60 seconds"
+  description: "Turns the ESP32 siren on when Alarmo is triggered and turns it off after at most 60 seconds or when the alarm is disarmed."
   triggers:
     - trigger: state
       entity_id: alarm_control_panel.alarmo
