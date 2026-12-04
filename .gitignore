@@ -1,0 +1,5 @@
+# Local ESPHome credentials
+secrets.yaml
+
+# Local build and cache files
+.esphome/
