@@ -1,0 +1,24 @@
+- id: alarmo_sirene_60_sekunden
+  alias: "Alarmo - Sirene maximal 60 Sekunden"
+  description: "Schaltet die ESP32-Sirene bei Alarmo-Alarm ein und nach spätestens 60 Sekunden oder beim Unscharfschalten wieder aus."
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.alarmo
+      to: "triggered"
+  conditions: []
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.flur_sirene_one_sirene
+
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: alarm_control_panel.alarmo
+          to: "disarmed"
+      timeout: "00:01:00"
+      continue_on_timeout: true
+
+    - action: switch.turn_off
+      target:
+        entity_id: switch.flur_sirene_one_sirene
+  mode: single
