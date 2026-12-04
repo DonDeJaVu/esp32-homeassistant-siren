@@ -6,8 +6,15 @@
 - ESPHome-Schaltausgang: GPIO4
 - Alarmgeber: 12-V-Sirene mit integriertem Blitzlicht
 - Home Assistant / Alarmo steuert den ESPHome-Schalter
+- Vorhandenes Netzteil laut Projektangabe: 12 V DC, 1 A oder 1,5 A
 
 Da Sirene und Blitzlicht in einem Gerät integriert sind, wird zunächst ein gemeinsamer 12-V-Alarmgeber betrachtet. Ein separater Blitzlicht-Ausgang ist nicht dokumentiert.
+
+## Netzteil – wichtige Einordnung
+
+Ein 12-V-Netzteil mit 1 A kann rechnerisch maximal 12 W liefern; ein 12-V-Netzteil mit 1,5 A maximal 18 W. Das ist die mögliche Ausgangsleistung des Netzteils, nicht die bestätigte Leistungsaufnahme der Sirene.
+
+Ob das Netzteil ausreicht, lässt sich erst anhand der Stromaufnahme der Kombisirene feststellen. Falls dasselbe Netzteil zusätzlich den ESP32 über einen DC/DC-Wandler versorgt, muss dessen Leistungsbedarf ebenfalls berücksichtigt werden. Netzteil nicht dauerhaft an seiner Belastungsgrenze betreiben; die Herstellerangaben und Reserven beachten.
 
 ## Funktionsprinzip
 
@@ -55,6 +62,6 @@ Das Schema ist ein Funktionsprinzip, kein bauteilgenauer Anschlussplan. Ob eine 
 2. Stromaufnahme in Ampere (A) oder Leistung in Watt (W)
 3. Anschlussart der Kombisirene (z. B. zwei Versorgungsleitungen oder zusätzliche Steuerleitungen)
 4. Verwendete MOSFET-/Relaisplatine bzw. deren genaue Bezeichnung
-5. Versorgungskonzept für ESP32 und Sirene
+5. Ob das 12-V-Netzteil nur die Sirene oder auch den ESP32 über einen DC/DC-Wandler versorgt
 
 Erst mit diesen Angaben lässt sich ein belastbarer, bauteilgenauer Schaltplan erstellen.
