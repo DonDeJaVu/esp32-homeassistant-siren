@@ -1,58 +1,60 @@
-# Verkabelung – ESP32-C3 Sirene
+# Verkabelung – ESP32-C3 mit 12-V-Kombisirene
 
-## Bekannte Anschlüsse aus der ESPHome-Konfiguration
+## Bekannte Projektdaten
 
-| Anschluss | Funktion |
-|---|---|
-| ESP32-C3 GPIO4 | Steuersignal des Sirenenschalters |
-| ESP32-C3 GND | Gemeinsame Masse (bei nicht galvanisch getrennter Treiberstufe) |
-| 12 V DC | Versorgung der Sirene/Blitzleuchte und des DC/DC-Wandlers |
+- Controller: ESP32-C3
+- ESPHome-Schaltausgang: GPIO4
+- Alarmgeber: 12-V-Sirene mit integriertem Blitzlicht
+- Home Assistant / Alarmo steuert den ESPHome-Schalter
 
-Die Originalkonfiguration schaltet einen Ausgang namens `Sirene` über GPIO4. Sie belegt **nicht**, ob Sirene und Blitzleuchte elektrisch parallel an diesem Ausgang hängen oder über getrennte Treiber geschaltet werden. Die folgende Beschreibung ist daher ein allgemeines Anschlusskonzept und kein bestätigter Ist-Schaltplan.
+Da Sirene und Blitzlicht in einem Gerät integriert sind, wird zunächst ein gemeinsamer 12-V-Alarmgeber betrachtet. Ein separater Blitzlicht-Ausgang ist nicht dokumentiert.
 
-## Grundprinzip: gemeinsames Schalten einer 12-V-Lastgruppe
+## Funktionsprinzip
 
-Wenn Sirene und Blitzleuchte gemeinsam ein- und ausgeschaltet werden sollen, kann eine ausreichend dimensionierte, für 3,3-V-Gate-Ansteuerung geeignete MOSFET-Treiberstufe als Low-Side-Schalter verwendet werden.
+GPIO4 steuert ausschließlich den Eingang einer geeigneten Treiberstufe. Der ESP32-GPIO darf den 12-V-Alarmgeber nicht direkt versorgen.
 
 ```text
-             +12 V DC
-                |
-          +-----+------------------+
-          |                        |
-       Sicherung                DC/DC 12 V -> 5 V
-          |                        |
-     +----+----+                 ESP32-C3
-     |         |                    |
-  Sirene    Blitzleuchte            |
-     |         |                    |
-     +----+----+                    |
-          |                         |
-       MOSFET Drain                 |
-       MOSFET Source ---------------+---- GND
-          |
-         GND
+                    +12 V DC
+                       |
+                    Sicherung
+                       |
+              +--------+---------+
+              |                  |
+       12-V-Kombisirene       DC/DC-Wandler
+       (Sirene + Blitz)       12 V -> 5 V
+              |                  |
+              |               ESP32-C3
+              |                  |
+       Last-Schaltstufe          GPIO4
+       (MOSFET/Relais) -------- Steuer-Eingang
+              |
+             GND
 
-ESP32-C3 GPIO4 ---- Gate (über geeignete Gate-Beschaltung)
-ESP32-C3 GND  ----- gemeinsame Masse
+12-V-Netzteil Minus -------- GND der Treiberstufe
+ESP32-GND ------------------ GND der Treiberstufe*
 ```
 
-**Wichtig:** Das ist nur ein Funktionsschema. Die tatsächliche Verdrahtung muss anhand der Typenschilder und Datenblätter der verwendeten Sirene, Blitzleuchte und Treiberstufe festgelegt werden.
+* Bei einer nicht galvanisch getrennten Treiberstufe ist eine gemeinsame Masse erforderlich. Bei galvanisch getrennten Modulen die Herstellerverdrahtung beachten.
 
-## Sicherheits- und Dimensionierungshinweise
+Das Schema ist ein Funktionsprinzip, kein bauteilgenauer Anschlussplan. Ob eine Low-Side-MOSFET-Schaltung oder ein Relais geeignet ist, hängt von der internen Elektronik und der Anschlussart der konkreten Kombisirene ab.
 
-- GPIO4 darf die 12-V-Verbraucher niemals direkt versorgen.
-- MOSFET oder Relais müssen für die Lastspannung und den tatsächlichen Betriebs- und Einschaltstrom ausgelegt sein.
-- Bei MOSFET-Betrieb einen für 3,3-V-Gate-Ansteuerung geeigneten Typ verwenden; Gate-Pulldown vorsehen.
-- Eine passend dimensionierte Sicherung in die 12-V-Zuleitung einsetzen.
-- Bei induktiven Lasten ist eine geeignete Freilaufbeschaltung erforderlich. Bei elektronischen Blitzleuchten die Herstellerangaben beachten.
-- Den DC/DC-Wandler passend zur Stromaufnahme des ESP32 dimensionieren.
-- Bei gemeinsamer Masse auf korrekte Leitungsquerschnitte und Spannungsabfälle achten.
-- Netzspannung und Kleinspannung nicht ungeschützt gemeinsam verdrahten.
+## Sicherheit und Dimensionierung
 
-## Noch zu verifizieren
+- GPIO4 niemals direkt mit der 12-V-Versorgung oder dem Laststrom der Sirene verbinden.
+- Treiberstufe passend zur Versorgungsspannung sowie zum Betriebs- und Einschaltstrom des Alarmgebers auswählen.
+- Bei MOSFET-Betrieb einen bei 3,3 V Gate-Spannung spezifizierten Logic-Level-MOSFET verwenden und eine geeignete Gate-Beschaltung vorsehen.
+- 12-V-Zuleitung passend absichern.
+- Polarität und Anschlussbelegung der Kombisirene anhand des Herstellerdatenblatts prüfen.
+- Bei elektronischen Sirenen/Blitzleuchten keine Schutzbeschaltung pauschal ergänzen; Herstellerangaben und Schaltungstopologie beachten.
+- DC/DC-Wandler für den ESP32 ausreichend dimensionieren.
+- Leitungsquerschnitte passend zum Strom und zur Leitungslänge wählen.
 
-Vor einer endgültigen, bauteilgenauen Zeichnung werden benötigt:
-- Hersteller/Modell und Stromaufnahme der 12-V-Sirene
-- Hersteller/Modell und Stromaufnahme der Blitzleuchte
-- Typ und Anschlussbelegung der verwendeten MOSFET- oder Relaisplatine
-- Tatsächlicher Aufbau der Stromversorgung
+## Für den endgültigen Schaltplan fehlt noch
+
+1. Hersteller/Modell oder Foto vom Typenschild der 12-V-Kombisirene
+2. Stromaufnahme in Ampere (A) oder Leistung in Watt (W)
+3. Anschlussart der Kombisirene (z. B. zwei Versorgungsleitungen oder zusätzliche Steuerleitungen)
+4. Verwendete MOSFET-/Relaisplatine bzw. deren genaue Bezeichnung
+5. Versorgungskonzept für ESP32 und Sirene
+
+Erst mit diesen Angaben lässt sich ein belastbarer, bauteilgenauer Schaltplan erstellen.
