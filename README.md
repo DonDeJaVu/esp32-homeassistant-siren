@@ -56,7 +56,7 @@ The GPIO is a control signal only. It must not carry the siren's load current.
 | [`docs/wiring.md`](docs/wiring.md) | Power concept, GPIO assignment and electrical safety notes |
 | [`docs/installation.md`](docs/installation.md) | Setup, flashing and commissioning |
 | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Troubleshooting and safety checklist |
-| [`automations/alarmo-sirene-60-sekunden.yaml`](automations/alarmo-sirene-60-sekunden.yaml) | Home Assistant automation with a 60-second maximum run time |
+| [`automations/alarmo-siren-60-seconds.yaml`](automations/alarmo-siren-60-seconds.yaml) | Home Assistant automation with a 60-second maximum run time |
 
 ## Getting started
 
@@ -66,7 +66,7 @@ The GPIO is a control signal only. It must not carry the siren's load current.
 4. Copy the placeholders from [`secrets.yaml.example`](esphome/secrets.yaml.example) into a local `secrets.yaml` file and enter your own credentials.
 5. Validate and compile the YAML, then flash the ESP32-C3.
 6. Confirm that the ESPHome device is online in Home Assistant.
-7. Import [the Alarmo automation](automations/alarmo-sirene-60-sekunden.yaml) and replace the example entity IDs if necessary.
+7. Import [the Alarmo automation](automations/alarmo-siren-60-seconds.yaml) and replace the example entity IDs if necessary.
 8. Test the automation without connecting the siren load first. Then test the complete system in a controlled and safe state.
 
 See [docs/installation.md](docs/installation.md) for the full procedure.
