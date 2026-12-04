@@ -44,7 +44,7 @@ Never commit your real `secrets.yaml` file.
 ## 5. Configure the Alarmo automation
 
 1. Open the Home Assistant automation editor.
-2. Import or recreate the automation in [alarmo-sirene-60-sekunden.yaml](../automations/alarmo-sirene-60-sekunden.yaml).
+2. Import or recreate the automation in [alarmo-siren-60-seconds.yaml](../automations/alarmo-siren-60-seconds.yaml).
 3. Verify the Alarmo entity ID and the ESPHome siren switch entity ID.
 4. Save the automation and check that it is enabled.
 
