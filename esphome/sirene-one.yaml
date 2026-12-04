@@ -29,7 +29,7 @@ wifi:
 
 captive_portal:
 
-# Sirene und Blitzlicht
+# Siren and integrated strobe light control
 switch:
   - platform: gpio
     name: "Sirene"
@@ -40,7 +40,7 @@ switch:
     restore_mode: ALWAYS_OFF
     icon: mdi:alarm-light
 
-# Verbindungsstatus
+# Device connection status
 binary_sensor:
   - platform: status
     name: "Sirene Online"
