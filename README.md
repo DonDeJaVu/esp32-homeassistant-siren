@@ -2,7 +2,7 @@
 
 A DIY 12 V siren with an integrated strobe light, controlled by an ESP32-C3 and integrated with Home Assistant, ESPHome and Alarmo.
 
-> **Project status:** This repository documents a personal working setup. The component models below are based on the products shown in the build documentation. The wiring information is a functional concept, not a verified component-level circuit. Check the exact board pinout, module terminals and load behaviour before reproducing the project.
+> **Project status:** This repository documents a personally built and tested setup. The listed components are installed and working together in the documented build. The wiring information is a functional overview; check the exact board pinout and module terminals before reproducing the project.
 
 ## What it does
 
@@ -21,11 +21,11 @@ A DIY 12 V siren with an integrated strobe light, controlled by an ESP32-C3 and 
 | Alarm device | BAIFULAI DC 12 V mini sound-and-light alarm, 1 W, 120 dB, IP54 | Combined siren and strobe |
 | Load driver | GERUI RF-520 / IRF520 MOSFET driver module | Switches the 12 V alarm load |
 | Voltage converter | MP1584EN adjustable DC/DC buck converter, 4.5–28 V input, 0.8–20 V output | Steps 12 V down to the ESP32 supply voltage |
-| Power supply | 12 V DC (the documented setup uses either a 1 A or 1.5 A supply) | Supplies the alarm and converter |
+| Power supply | 12 V DC, 1.5 A | Supplies the alarm and converter |
 
 The product descriptions and ratings above are transcribed from the supplied product screenshots. The MP1584EN output must be adjusted and measured before it is connected to the ESP32. Set it to the input voltage required by the selected ESP32-C3 board (the documented concept uses 5 V at the board's 5 V input).
 
-**Important:** Never connect the 12 V siren directly to an ESP32 GPIO. GPIO4 is a control signal only; it must not carry the siren's load current. The RF-520 module is advertised for 3.3 V / 5 V control, but verify reliable switching with the actual ESP32-C3 output and alarm load. Check the module temperature during operation. Do not assume the module is suitable for every load solely from its product listing.
+**Important:** Never connect the 12 V siren directly to an ESP32 GPIO. GPIO4 is a control signal only; it must not carry the siren's load current. All listed components are reported to work correctly together in this build. The RF-520 module is advertised for 3.3 V / 5 V control; its suitability should still be checked if the project is reproduced with a different module revision or load.
 
 ## Software
 
@@ -91,7 +91,7 @@ The automation is separate from the ESPHome firmware. Verify the entity IDs and 
 
 ## Known limitations and open items
 
-- The exact terminal layout and switching topology of the RF-520 module have not been independently verified.
+- The exact terminal layout and switching topology of the RF-520 module have not been independently documented.
 - The siren's 1 W product rating is known, but its measured operating and startup current have not been recorded.
 - The actual MP1584EN output setting should be measured and documented.
 - The wiring diagram is a functional overview, not a verified point-to-point wiring plan.
